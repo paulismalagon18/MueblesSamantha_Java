@@ -23,33 +23,48 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
     body { min-height: 100vh; background-color: var(--bg-light); color: var(--text-dark); }
 
+    /* PANTALLAS DE AUTENTICACIÓN Y REGISTRO */
     .login-screen {
       min-height: 100vh; background-color: var(--navy);
       display: flex; justify-content: center; align-items: center; padding: 24px;
     }
-    .login-box { width: 100%; max-width: 440px; text-align: center; }
+    .login-box { width: 100%; max-width: 460px; text-align: center; }
+    .register-box { width: 100%; max-width: 540px; text-align: center; }
     .login-logo {
-      width: 170px; height: 170px; object-fit: cover; border-radius: 14px;
-      margin: 0 auto 32px; display: block; box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+      width: 155px; height: 155px; object-fit: cover; border-radius: 14px;
+      margin: 0 auto 26px; display: block; box-shadow: 0 8px 24px rgba(0,0,0,0.35);
     }
-    .login-inputs { display: flex; gap: 16px; margin-bottom: 28px; }
-    @media (max-width: 480px) { .login-inputs { flex-direction: column; } }
-    .login-inputs input {
+    .login-inputs { display: flex; gap: 14px; margin-bottom: 22px; }
+    .register-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
+      margin-bottom: 22px; text-align: left;
+    }
+    @media (max-width: 520px) {
+      .login-inputs { flex-direction: column; }
+      .register-grid { grid-template-columns: 1fr; }
+    }
+    .login-inputs input, .register-field input {
       width: 100%; padding: 12px 14px; font-size: 14px; border: none; outline: none;
-      text-align: center; font-weight: bold; color: #333; background: #fff; border-radius: 3px;
+      font-weight: bold; color: #333; background: #fff; border-radius: 3px;
     }
-    .login-inputs input[type="text"] { text-transform: uppercase; }
+    .login-inputs input { text-align: center; }
+    .register-field { display: flex; flex-direction: column; gap: 5px; }
+    .register-field.full { grid-column: 1 / -1; }
+    .register-field label { color: var(--gold); font-size: 12px; font-weight: bold; }
+
     .btn-ingresar {
       background-color: var(--wine); color: #fff; border: none; padding: 12px 54px;
       font-size: 17px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.35);
+      border-radius: 3px;
     }
     .btn-ingresar:hover { background-color: var(--wine-hover); }
-    .login-hint { margin-top: 22px; color: rgba(255,255,255,0.75); font-size: 12px; }
-    .btn-demo-link {
-      background: transparent; border: 1px solid rgba(212,163,115,0.65); color: var(--gold);
-      padding: 7px 14px; border-radius: 4px; font-size: 12px; font-weight: bold;
+    .auth-switch-box { margin-top: 22px; color: rgba(255,255,255,0.85); font-size: 13px; }
+    .btn-auth-link {
+      background: transparent; border: 1px solid var(--gold); color: var(--gold);
+      padding: 8px 18px; border-radius: 4px; font-size: 13px; font-weight: bold;
       cursor: pointer; margin-top: 10px;
     }
+    .btn-auth-link:hover { background: rgba(212,163,115,0.16); }
 
     .error-screen {
       min-height: 100vh; background-color: var(--navy);
@@ -71,40 +86,43 @@
     .error-message { color: #222; font-size: 14px; font-weight: bold; padding: 0 16px; }
     .btn-reintentar {
       background-color: var(--turquoise); color: #000; border: none;
-      padding: 10px 40px; font-size: 14px; font-weight: bold; cursor: pointer;
+      padding: 10px 40px; font-size: 14px; font-weight: bold; cursor: pointer; border-radius: 3px;
     }
 
+    /* SHELL PRINCIPAL */
     .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
     header.app-header {
-      background-color: var(--navy); padding: 12px 36px; display: flex;
+      background-color: var(--navy); padding: 12px 32px; display: flex;
       justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
       position: sticky; top: 0; z-index: 20;
     }
     .logo-nav { display: flex; align-items: center; gap: 12px; color: #fff; font-weight: bold; font-size: 16px; }
     .logo-nav img { height: 48px; width: 48px; object-fit: cover; border-radius: 6px; }
-    nav.main-nav ul { list-style: none; display: flex; gap: 22px; flex-wrap: wrap; }
+    nav.main-nav ul { list-style: none; display: flex; gap: 18px; flex-wrap: wrap; }
     .nav-btn {
-      background: transparent; border: none; color: #fff; font-size: 14px; font-weight: bold;
+      background: transparent; border: none; color: #fff; font-size: 13px; font-weight: bold;
       cursor: pointer; padding: 6px 4px; border-bottom: 2px solid transparent;
     }
     .nav-btn:hover, .nav-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
-    .icons-nav { display: flex; align-items: center; gap: 14px; color: #fff; font-size: 13px; }
+    .icons-nav { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 13px; flex-wrap: wrap; }
     .db-badge { background: rgba(255,255,255,0.12); color: var(--turquoise); padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+    .role-badge { background: rgba(212,163,115,0.2); color: var(--gold); padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: bold; }
     .btn-salir { background-color: var(--wine); color: #fff; border: none; padding: 7px 14px; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer; }
 
-    .hero { background-color: var(--gold); color: var(--navy); text-align: center; padding: 44px 20px; }
+    .hero { background-color: var(--gold); color: var(--navy); text-align: center; padding: 36px 20px; }
     .hero h1 { font-size: 32px; margin-bottom: 6px; }
     .hero p { font-size: 15px; font-weight: bold; }
 
     .app-main { flex: 1; max-width: 1200px; width: 100%; margin: 28px auto; padding: 0 20px; }
     .toast-msg {
       background-color: #e6f7ef; color: #0b5e38; border: 1px solid #9be0be;
-      padding: 10px 16px; border-radius: 6px; margin-bottom: 20px; font-weight: bold; font-size: 14px;
+      padding: 12px 16px; border-radius: 6px; margin-bottom: 20px; font-weight: bold; font-size: 14px;
     }
     .view-section { display: none; }
     .view-section.active { display: block; }
     .section-title { color: var(--navy); border-bottom: 2px solid var(--gold); display: inline-block; padding-bottom: 4px; margin-bottom: 20px; font-size: 24px; }
 
+    /* CATÁLOGO Y TARJETAS */
     .toolbar-box {
       background: var(--white); padding: 18px; border-radius: 10px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-bottom: 24px;
@@ -113,34 +131,120 @@
     .filter-controls { display: flex; gap: 10px; flex-wrap: wrap; }
     .filter-controls input, .filter-controls select { padding: 9px 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
 
-    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 24px; }
     .product-card { background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: space-between; }
-    .product-image { height: 165px; background: #e5e7eb; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--navy); gap: 8px; }
+    .product-clickable { cursor: pointer; }
+    .product-clickable:hover .product-image { background: #dce2ec; }
+    .product-image { height: 165px; background: #e5e7eb; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--navy); gap: 8px; transition: background 0.2s; }
     .product-info { padding: 18px; text-align: center; }
     .product-info h3 { margin: 6px 0; color: #222; font-size: 18px; }
     .product-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
     .price { color: var(--navy); font-weight: bold; font-size: 19px; display: block; margin-bottom: 12px; }
-    .btn-buy { background-color: var(--navy); color: #fff; border: none; padding: 10px 16px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; }
+    .card-main-actions { display: flex; gap: 8px; }
+    .btn-detail {
+      background-color: #eef2ff; color: var(--navy); border: 1px solid #c7d2fe;
+      padding: 10px 12px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 13px;
+    }
+    .btn-detail:hover { background-color: #dbeafe; }
+    .btn-buy { background-color: var(--navy); color: #fff; border: none; padding: 10px 14px; border-radius: 5px; cursor: pointer; flex: 1; font-weight: bold; font-size: 13px; }
     .btn-buy:hover { background-color: var(--gold); color: var(--navy); }
     .card-crud-actions { display: flex; gap: 8px; margin-top: 8px; }
     .btn-mini-edit, .btn-mini-del { flex: 1; padding: 6px; border: none; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer; }
     .btn-mini-edit { background: #e0ecff; color: #143d8d; }
     .btn-mini-del { background: #ffe2e0; color: #8f1818; }
 
-    .form-panel { background: var(--white); padding: 28px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); max-width: 720px; margin: 0 auto 30px; }
+    /* VISTA INDIVIDUAL DE PRODUCTO */
+    .product-detail-card {
+      background: var(--white); border-radius: 12px; padding: 32px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+    }
+    .btn-back-cat {
+      background: #e5e7eb; color: var(--navy); border: none; padding: 8px 16px;
+      border-radius: 5px; font-weight: bold; font-size: 13px; cursor: pointer; margin-bottom: 22px;
+    }
+    .detail-layout {
+      display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: center;
+    }
+    @media (max-width: 760px) { .detail-layout { grid-template-columns: 1fr; } }
+    .detail-visual {
+      background: var(--navy); color: var(--gold); min-height: 280px; border-radius: 12px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px;
+    }
+    .detail-badge {
+      display: inline-block; background: #fef3c7; color: #92400e; padding: 4px 12px;
+      border-radius: 20px; font-size: 12px; font-weight: bold; margin-bottom: 10px;
+    }
+    .detail-title { font-size: 28px; color: var(--navy); margin-bottom: 10px; }
+    .detail-price { font-size: 26px; font-weight: bold; color: var(--wine); margin-bottom: 14px; }
+    .detail-desc { font-size: 15px; line-height: 1.6; color: var(--text-muted); margin-bottom: 16px; }
+    .detail-specs {
+      list-style: none; margin-bottom: 20px; display: grid; gap: 8px; font-size: 14px; color: var(--text-dark);
+    }
+    .detail-specs i { color: var(--navy); width: 20px; }
+    .detail-buy-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .detail-buy-bar input {
+      width: 80px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 15px; font-weight: bold; text-align: center;
+    }
+
+    /* CARRITO Y COMPRA */
+    .cart-panel {
+      background: var(--white); padding: 24px; border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-top: 32px;
+    }
+    .cart-item-row {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; flex-wrap: wrap; padding: 12px 0; border-bottom: 1px solid var(--border);
+    }
+    .cart-summary {
+      margin-top: 18px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px; font-size: 17px;
+    }
+    .checkout-box {
+      margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;
+    }
+    .btn-checkout {
+      background-color: var(--wine); color: #fff; border: none; padding: 12px 22px;
+      border-radius: 5px; font-weight: bold; font-size: 14px; cursor: pointer;
+    }
+    .btn-checkout:hover { background-color: var(--wine-hover); }
+    .receipt-box {
+      margin-top: 20px; background: #f8fafc; border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--navy); padding: 18px; border-radius: 8px;
+    }
+
+    /* DASHBOARD ADMIN */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px; margin-bottom: 28px;
+    }
+    .kpi-card {
+      background: var(--white); padding: 20px; border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-top: 4px solid var(--navy);
+    }
+    .kpi-card.accent { border-top-color: var(--gold); }
+    .kpi-card.wine { border-top-color: var(--wine); }
+    .kpi-label { font-size: 13px; color: var(--text-muted); font-weight: bold; margin-bottom: 8px; }
+    .kpi-value { font-size: 24px; color: var(--navy); font-weight: bold; }
+
+    /* FORMULARIOS Y TABLAS */
+    .form-panel { background: var(--white); padding: 28px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); max-width: 780px; margin: 0 auto 30px; }
     .form-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     @media (max-width: 640px) { .form-grid-2 { grid-template-columns: 1fr; } }
     .form-field { display: flex; flex-direction: column; gap: 6px; }
     .form-field.full { grid-column: 1 / -1; }
     .form-field label { font-size: 13px; font-weight: bold; color: var(--navy); }
-    .form-field input, .form-field select { padding: 10px 12px; background: #efefef; border: 1px solid #d4d4d4; border-radius: 4px; font-size: 14px; }
+    .form-field input, .form-field select, .form-field textarea {
+      padding: 10px 12px; background: #efefef; border: 1px solid #d4d4d4; border-radius: 4px; font-size: 14px;
+    }
     .btn-guardar { background-color: var(--turquoise); color: #000; border: none; padding: 11px 26px; font-size: 14px; font-weight: bold; border-radius: 4px; cursor: pointer; }
 
-    .table-card { background: var(--white); padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow-x: auto; }
+    .table-card { background: var(--white); padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow-x: auto; margin-bottom: 24px; }
     table { width: 100%; border-collapse: collapse; }
     th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
     th { background-color: var(--navy); color: #fff; }
 
+    /* NOSOTROS */
     .info-container { background: var(--white); padding: 32px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; gap: 36px; align-items: center; flex-wrap: wrap; }
     .info-text { flex: 1 1 320px; }
     .info-text h2 { color: var(--navy); font-size: 30px; border-left: 5px solid var(--gold); padding-left: 14px; margin-bottom: 14px; }
@@ -156,33 +260,70 @@
 </head>
 <body>
 
+  <!-- PANTALLA DE INICIO DE SESIÓN -->
   <section id="screen-login" class="login-screen">
     <div class="login-box">
       <img src="logo.jpeg" alt="Muebles Samantha Logo" class="login-logo" />
-      <form id="login-form">
+      <form id="login-form" novalidate>
         <div class="login-inputs">
-          <input type="text" id="login-email" placeholder="CORREO ELECTRONICO" required />
+          <input type="email" id="login-email" placeholder="CORREO ELECTRONICO" required />
           <input type="password" id="login-password" placeholder="CONTRASEÑA" required />
         </div>
         <button type="submit" class="btn-ingresar">INGRESAR</button>
       </form>
-      <div class="login-hint">
-        <div>Acceso exclusivo para ingresar al sistema de Muebles Samantha</div>
-        <button type="button" id="btn-demo-access" class="btn-demo-link">
-          Ingresar ahora como admin@mueblessamantha.com
-        </button>
+      <div class="auth-switch-box">
+        <div>¿Aún no tienes cuenta de cliente?</div>
+        <button type="button" id="btn-open-register" class="btn-auth-link">REGISTRARSE COMO CLIENTE</button>
       </div>
     </div>
   </section>
 
+  <!-- PANTALLA DE REGISTRO DE CLIENTES -->
+  <section id="screen-register" class="login-screen hidden">
+    <div class="register-box">
+      <img src="logo.jpeg" alt="Muebles Samantha Logo" class="login-logo" />
+      <h2 style="color: var(--gold); margin-bottom: 18px; font-size: 22px;">Registro de Nuevo Cliente</h2>
+      <form id="public-register-form">
+        <div class="register-grid">
+          <div class="register-field full">
+            <label for="reg-nombre">Nombres y Apellidos</label>
+            <input type="text" id="reg-nombre" placeholder="Ej. Laura Gómez" required />
+          </div>
+          <div class="register-field">
+            <label for="reg-cedula">Cédula</label>
+            <input type="text" id="reg-cedula" placeholder="Ej. 1020304050" required />
+          </div>
+          <div class="register-field">
+            <label for="reg-fecha">Fecha de Nacimiento</label>
+            <input type="date" id="reg-fecha" required />
+          </div>
+          <div class="register-field">
+            <label for="reg-email">Correo Electrónico</label>
+            <input type="email" id="reg-email" placeholder="cliente@correo.com" required />
+          </div>
+          <div class="register-field">
+            <label for="reg-password">Contraseña (mínimo 6 caracteres)</label>
+            <input type="password" id="reg-password" minlength="6" placeholder="******" required />
+          </div>
+        </div>
+        <button type="submit" class="btn-ingresar">CREAR CUENTA</button>
+      </form>
+      <div class="auth-switch-box">
+        <button type="button" id="btn-back-login" class="btn-auth-link">VOLVER AL INICIO DE SESIÓN</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA DE ERROR DE AUTENTICACIÓN -->
   <section id="screen-error" class="error-screen hidden">
     <div class="alert-box">
       <div class="triangle-icon"></div>
-      <div class="error-message">Error de Autenticación: Usuario o clave incorrectos</div>
+      <div id="error-text" class="error-message">Error de Autenticación: Usuario o clave incorrectos</div>
     </div>
     <button type="button" id="btn-reintentar" class="btn-reintentar">REINTENTAR</button>
   </section>
 
+  <!-- APLICACIÓN PRINCIPAL -->
   <div id="screen-app" class="app-shell hidden">
     <header class="app-header">
       <div class="logo-nav">
@@ -192,13 +333,15 @@
       <nav class="main-nav">
         <ul>
           <li><button type="button" class="nav-btn active" data-view="catalogo">INICIO / CATÁLOGO</button></li>
-          <li><button type="button" class="nav-btn" data-view="muebles">GESTIÓN MUEBLES</button></li>
-          <li><button type="button" class="nav-btn" data-view="clientes">REGISTRO CLIENTES</button></li>
+          <li><button type="button" class="nav-btn admin-only" data-view="dashboard">DASHBOARD VENTAS</button></li>
+          <li><button type="button" class="nav-btn admin-only" data-view="muebles">GESTIÓN MUEBLES</button></li>
+          <li><button type="button" class="nav-btn admin-only" data-view="clientes">CLIENTES</button></li>
           <li><button type="button" class="nav-btn" data-view="nosotros">NOSOTROS</button></li>
         </ul>
       </nav>
       <div class="icons-nav">
         <span id="db-badge" class="db-badge">Firestore</span>
+        <span id="role-badge" class="role-badge">PERFIL</span>
         <span id="active-user-label"></span>
         <button type="button" id="btn-logout" class="btn-salir">CERRAR SESIÓN</button>
       </div>
@@ -206,12 +349,13 @@
 
     <section class="hero">
       <h1>Renueva tu Hogar con Estilo</h1>
-      <p>Diseños exclusivos y confort garantizado — Catálogo, Inventario y Clientes</p>
+      <p id="hero-subtitle">Diseños exclusivos y confort garantizado</p>
     </section>
 
     <main class="app-main">
       <div id="toast-box" class="toast-msg hidden"></div>
 
+      <!-- VISTA 1: CATÁLOGO Y CARRITO -->
       <section id="view-catalogo" class="view-section active">
         <div class="toolbar-box">
           <h2 class="section-title" style="margin-bottom: 0;">Colección Destacada</h2>
@@ -225,10 +369,98 @@
             </select>
           </div>
         </div>
+
         <div id="catalogo-grid" class="product-grid"></div>
+
+        <div id="cart-section" class="cart-panel">
+          <h2 class="section-title">Carrito de Compras</h2>
+          <div id="cart-items"></div>
+          <div class="cart-summary">
+            <div>Total del pedido: <strong id="cart-total">$0</strong></div>
+          </div>
+
+          <form id="checkout-form" class="checkout-box" novalidate>
+            <div class="form-field">
+              <label for="buy-nombre">Nombre del comprador</label>
+              <input type="text" id="buy-nombre" placeholder="Ej. Laura Gómez" required />
+            </div>
+            <div class="form-field">
+              <label for="buy-ciudad">Dirección y ciudad de entrega</label>
+              <input type="text" id="buy-ciudad" placeholder="Ej. Calle 80 # 12-34, Bogotá" required />
+            </div>
+            <div class="form-field">
+              <label for="buy-metodo">Método de pago</label>
+              <select id="buy-metodo">
+                <option value="PSE / Transferencia">PSE / Transferencia</option>
+                <option value="Tarjeta Crédito / Débito">Tarjeta Crédito / Débito</option>
+                <option value="Pago Contraentrega">Pago Contraentrega</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <button type="submit" class="btn-checkout">FINALIZAR COMPRA</button>
+            </div>
+          </form>
+
+          <div id="purchase-receipt" class="receipt-box hidden"></div>
+        </div>
       </section>
 
-      <section id="view-muebles" class="view-section">
+      <!-- VISTA 2: DETALLE INDIVIDUAL DE PRODUCTO -->
+      <section id="view-detalle" class="view-section">
+        <div class="product-detail-card">
+          <button type="button" id="btn-volver-catalogo" class="btn-back-cat">
+            <i class="fas fa-arrow-left"></i> Volver al Catálogo
+          </button>
+          <div id="detalle-content"></div>
+        </div>
+      </section>
+
+      <!-- VISTA 3 (ADMIN): DASHBOARD DE VENTAS -->
+      <section id="view-dashboard" class="view-section admin-only">
+        <h2 class="section-title">Dashboard de Ventas y Resumen Comercial</h2>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">INGRESOS TOTALES</div>
+            <div id="kpi-ingresos" class="kpi-value">$0</div>
+          </div>
+          <div class="kpi-card accent">
+            <div class="kpi-label">PEDIDOS REALIZADOS</div>
+            <div id="kpi-pedidos" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card wine">
+            <div class="kpi-label">UNIDADES VENDIDAS</div>
+            <div id="kpi-unidades" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">CLIENTES REGISTRADOS</div>
+            <div id="kpi-clientes" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card accent">
+            <div class="kpi-label">MUEBLES EN CATÁLOGO</div>
+            <div id="kpi-muebles" class="kpi-value">0</div>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <h3 style="margin-bottom: 14px; color: var(--navy);">Historial de Ventas / Pedidos</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Orden</th>
+                <th>Fecha</th>
+                <th>Cliente</th>
+                <th>Productos</th>
+                <th>Método de Pago</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="ventas-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VISTA 4 (ADMIN): GESTIÓN Y LISTADO DE MUEBLES -->
+      <section id="view-muebles" class="view-section admin-only">
         <div class="form-panel">
           <h2 id="mueble-form-title" class="section-title">Registrar Nuevo Mueble</h2>
           <form id="mueble-form" class="form-grid-2">
@@ -254,13 +486,34 @@
               <input type="number" id="m-stock" min="0" step="1" placeholder="5" required />
             </div>
             <div class="form-field full">
+              <label for="m-descripcion">Descripción del producto</label>
+              <textarea id="m-descripcion" rows="2" placeholder="Materiales, medidas, acabados y garantía..."></textarea>
+            </div>
+            <div class="form-field full">
               <button type="submit" class="btn-guardar">GUARDAR MUEBLE</button>
             </div>
           </form>
         </div>
+
+        <div class="table-card">
+          <h3 style="margin-bottom: 14px; color: var(--navy);">Catálogo Registrado en Inventario</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Mueble</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="admin-muebles-tbody"></tbody>
+          </table>
+        </div>
       </section>
 
-      <section id="view-clientes" class="view-section">
+      <!-- VISTA 5 (ADMIN): REGISTRO Y LISTA DE CLIENTES -->
+      <section id="view-clientes" class="view-section admin-only">
         <div class="form-panel">
           <h2 class="section-title">Registro de Nuevo Cliente</h2>
           <form id="cliente-form" class="form-grid-2">
@@ -276,6 +529,14 @@
               <label for="c-fecha">Fecha de Nacimiento</label>
               <input type="date" id="c-fecha" required />
             </div>
+            <div class="form-field">
+              <label for="c-email">Correo Electrónico (acceso cliente)</label>
+              <input type="email" id="c-email" placeholder="cliente@correo.com" required />
+            </div>
+            <div class="form-field">
+              <label for="c-password">Contraseña de acceso</label>
+              <input type="password" id="c-password" minlength="6" placeholder="Mínimo 6 caracteres" required />
+            </div>
             <div class="form-field full">
               <button type="submit" class="btn-guardar">GUARDAR REGISTRO</button>
             </div>
@@ -283,12 +544,13 @@
         </div>
 
         <div class="table-card">
-          <h3 style="margin-bottom: 14px; color: var(--navy);">Clientes Registrados</h3>
+          <h3 style="margin-bottom: 14px; color: var(--navy);">Lista de Clientes Registrados</h3>
           <table>
             <thead>
               <tr>
                 <th>Nombres y Apellidos</th>
                 <th>Cédula</th>
+                <th>Correo Electrónico</th>
                 <th>Fecha de Nacimiento</th>
                 <th>Acción</th>
               </tr>
@@ -298,6 +560,7 @@
         </div>
       </section>
 
+      <!-- VISTA 6: NOSOTROS -->
       <section id="view-nosotros" class="view-section">
         <div class="info-container">
           <div class="info-text">
