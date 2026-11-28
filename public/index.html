@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muebles Samantha</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <style>
+    :root {
+      --navy: #0e1644;
+      --gold: #d4a373;
+      --wine: #6d1818;
+      --wine-hover: #8a2020;
+      --turquoise: #40E0D0;
+      --olive-alert: #a8a232;
+      --bg-light: #f4f4f4;
+      --white: #ffffff;
+      --text-dark: #222222;
+      --text-muted: #555555;
+      --border: #e0e0e0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { min-height: 100vh; background-color: var(--bg-light); color: var(--text-dark); }
+
+    .login-screen {
+      min-height: 100vh; background-color: var(--navy);
+      display: flex; justify-content: center; align-items: center; padding: 24px;
+    }
+    .login-box { width: 100%; max-width: 440px; text-align: center; }
+    .login-logo {
+      width: 170px; height: 170px; object-fit: cover; border-radius: 14px;
+      margin: 0 auto 32px; display: block; box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    .login-inputs { display: flex; gap: 16px; margin-bottom: 28px; }
+    @media (max-width: 480px) { .login-inputs { flex-direction: column; } }
+    .login-inputs input {
+      width: 100%; padding: 12px 14px; font-size: 14px; border: none; outline: none;
+      text-align: center; font-weight: bold; color: #333; background: #fff; border-radius: 3px;
+    }
+    .login-inputs input[type="text"] { text-transform: uppercase; }
+    .btn-ingresar {
+      background-color: var(--wine); color: #fff; border: none; padding: 12px 54px;
+      font-size: 17px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 8px rgba(0,0,0,0.35);
+    }
+    .btn-ingresar:hover { background-color: var(--wine-hover); }
+    .login-hint { margin-top: 22px; color: rgba(255,255,255,0.75); font-size: 12px; }
+    .btn-demo-link {
+      background: transparent; border: 1px solid rgba(212,163,115,0.65); color: var(--gold);
+      padding: 7px 14px; border-radius: 4px; font-size: 12px; font-weight: bold;
+      cursor: pointer; margin-top: 10px;
+    }
+
+    .error-screen {
+      min-height: 100vh; background-color: var(--navy);
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      padding: 24px; gap: 28px;
+    }
+    .alert-box {
+      background-color: var(--olive-alert); width: 100%; max-width: 400px; min-height: 250px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 24px; box-shadow: 0 0 18px rgba(0,0,0,0.5);
+    }
+    .triangle-icon {
+      width: 0; height: 0; border-left: 40px solid transparent; border-right: 40px solid transparent;
+      border-bottom: 70px solid #dcdcdc; margin-bottom: 20px; position: relative;
+    }
+    .triangle-icon::after {
+      content: "!"; position: absolute; top: 26px; left: -5px; font-size: 28px; color: #333; font-weight: bold;
+    }
+    .error-message { color: #222; font-size: 14px; font-weight: bold; padding: 0 16px; }
+    .btn-reintentar {
+      background-color: var(--turquoise); color: #000; border: none;
+      padding: 10px 40px; font-size: 14px; font-weight: bold; cursor: pointer;
+    }
+
+    .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+    header.app-header {
+      background-color: var(--navy); padding: 12px 36px; display: flex;
+      justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .logo-nav { display: flex; align-items: center; gap: 12px; color: #fff; font-weight: bold; font-size: 16px; }
+    .logo-nav img { height: 48px; width: 48px; object-fit: cover; border-radius: 6px; }
+    nav.main-nav ul { list-style: none; display: flex; gap: 22px; flex-wrap: wrap; }
+    .nav-btn {
+      background: transparent; border: none; color: #fff; font-size: 14px; font-weight: bold;
+      cursor: pointer; padding: 6px 4px; border-bottom: 2px solid transparent;
+    }
+    .nav-btn:hover, .nav-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+    .icons-nav { display: flex; align-items: center; gap: 14px; color: #fff; font-size: 13px; }
+    .db-badge { background: rgba(255,255,255,0.12); color: var(--turquoise); padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+    .btn-salir { background-color: var(--wine); color: #fff; border: none; padding: 7px 14px; border-radius: 4px; font-weight: bold; font-size: 12px; cursor: pointer; }
+
+    .hero { background-color: var(--gold); color: var(--navy); text-align: center; padding: 44px 20px; }
+    .hero h1 { font-size: 32px; margin-bottom: 6px; }
+    .hero p { font-size: 15px; font-weight: bold; }
+
+    .app-main { flex: 1; max-width: 1200px; width: 100%; margin: 28px auto; padding: 0 20px; }
+    .toast-msg {
+      background-color: #e6f7ef; color: #0b5e38; border: 1px solid #9be0be;
+      padding: 10px 16px; border-radius: 6px; margin-bottom: 20px; font-weight: bold; font-size: 14px;
+    }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+    .section-title { color: var(--navy); border-bottom: 2px solid var(--gold); display: inline-block; padding-bottom: 4px; margin-bottom: 20px; font-size: 24px; }
+
+    .toolbar-box {
+      background: var(--white); padding: 18px; border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-bottom: 24px;
+      display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    }
+    .filter-controls { display: flex; gap: 10px; flex-wrap: wrap; }
+    .filter-controls input, .filter-controls select { padding: 9px 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
+
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; }
+    .product-card { background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: space-between; }
+    .product-image { height: 165px; background: #e5e7eb; display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--navy); gap: 8px; }
+    .product-info { padding: 18px; text-align: center; }
+    .product-info h3 { margin: 6px 0; color: #222; font-size: 18px; }
+    .product-meta { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+    .price { color: var(--navy); font-weight: bold; font-size: 19px; display: block; margin-bottom: 12px; }
+    .btn-buy { background-color: var(--navy); color: #fff; border: none; padding: 10px 16px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; }
+    .btn-buy:hover { background-color: var(--gold); color: var(--navy); }
+    .card-crud-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .btn-mini-edit, .btn-mini-del { flex: 1; padding: 6px; border: none; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer; }
+    .btn-mini-edit { background: #e0ecff; color: #143d8d; }
+    .btn-mini-del { background: #ffe2e0; color: #8f1818; }
+
+    .form-panel { background: var(--white); padding: 28px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); max-width: 720px; margin: 0 auto 30px; }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 640px) { .form-grid-2 { grid-template-columns: 1fr; } }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 13px; font-weight: bold; color: var(--navy); }
+    .form-field input, .form-field select { padding: 10px 12px; background: #efefef; border: 1px solid #d4d4d4; border-radius: 4px; font-size: 14px; }
+    .btn-guardar { background-color: var(--turquoise); color: #000; border: none; padding: 11px 26px; font-size: 14px; font-weight: bold; border-radius: 4px; cursor: pointer; }
+
+    .table-card { background: var(--white); padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+    th { background-color: var(--navy); color: #fff; }
+
+    .info-container { background: var(--white); padding: 32px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; gap: 36px; align-items: center; flex-wrap: wrap; }
+    .info-text { flex: 1 1 320px; }
+    .info-text h2 { color: var(--navy); font-size: 30px; border-left: 5px solid var(--gold); padding-left: 14px; margin-bottom: 14px; }
+    .info-text p { line-height: 1.6; font-size: 16px; color: var(--text-muted); margin-bottom: 12px; }
+    .info-image { flex: 1 1 260px; min-height: 240px; background: var(--navy); display: flex; justify-content: center; align-items: center; color: var(--gold); border-radius: 10px; }
+    .valores { background: var(--white); padding: 36px 20px; text-align: center; margin-top: 24px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .valores-grid { display: flex; justify-content: center; gap: 40px; margin-top: 24px; flex-wrap: wrap; }
+    .valor-item i { font-size: 36px; color: var(--gold); margin-bottom: 12px; }
+
+    footer { background-color: var(--navy); color: #fff; text-align: center; padding: 18px; margin-top: 40px; font-size: 14px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <section id="screen-login" class="login-screen">
+    <div class="login-box">
+      <img src="logo.jpeg" alt="Muebles Samantha Logo" class="login-logo" />
+      <form id="login-form">
+        <div class="login-inputs">
+          <input type="text" id="login-email" placeholder="CORREO ELECTRONICO" required />
+          <input type="password" id="login-password" placeholder="CONTRASEÑA" required />
+        </div>
+        <button type="submit" class="btn-ingresar">INGRESAR</button>
+      </form>
+      <div class="login-hint">
+        <div>Acceso exclusivo para ingresar al sistema de Muebles Samantha</div>
+        <button type="button" id="btn-demo-access" class="btn-demo-link">
+          Ingresar ahora como admin@mueblessamantha.com
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-error" class="error-screen hidden">
+    <div class="alert-box">
+      <div class="triangle-icon"></div>
+      <div class="error-message">Error de Autenticación: Usuario o clave incorrectos</div>
+    </div>
+    <button type="button" id="btn-reintentar" class="btn-reintentar">REINTENTAR</button>
+  </section>
+
+  <div id="screen-app" class="app-shell hidden">
+    <header class="app-header">
+      <div class="logo-nav">
+        <img src="logo.jpeg" alt="Muebles Samantha" />
+        <span>Muebles Samantha</span>
+      </div>
+      <nav class="main-nav">
+        <ul>
+          <li><button type="button" class="nav-btn active" data-view="catalogo">INICIO / CATÁLOGO</button></li>
+          <li><button type="button" class="nav-btn" data-view="muebles">GESTIÓN MUEBLES</button></li>
+          <li><button type="button" class="nav-btn" data-view="clientes">REGISTRO CLIENTES</button></li>
+          <li><button type="button" class="nav-btn" data-view="nosotros">NOSOTROS</button></li>
+        </ul>
+      </nav>
+      <div class="icons-nav">
+        <span id="db-badge" class="db-badge">Firestore</span>
+        <span id="active-user-label"></span>
+        <button type="button" id="btn-logout" class="btn-salir">CERRAR SESIÓN</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Renueva tu Hogar con Estilo</h1>
+      <p>Diseños exclusivos y confort garantizado — Catálogo, Inventario y Clientes</p>
+    </section>
+
+    <main class="app-main">
+      <div id="toast-box" class="toast-msg hidden"></div>
+
+      <section id="view-catalogo" class="view-section active">
+        <div class="toolbar-box">
+          <h2 class="section-title" style="margin-bottom: 0;">Colección Destacada</h2>
+          <div class="filter-controls">
+            <input type="search" id="search-mueble" placeholder="Buscar mueble..." />
+            <select id="filter-cat">
+              <option value="Todas">Todas las categorías</option>
+              <option value="Salas">Salas</option>
+              <option value="Comedores">Comedores</option>
+              <option value="Alcobas">Alcobas</option>
+            </select>
+          </div>
+        </div>
+        <div id="catalogo-grid" class="product-grid"></div>
+      </section>
+
+      <section id="view-muebles" class="view-section">
+        <div class="form-panel">
+          <h2 id="mueble-form-title" class="section-title">Registrar Nuevo Mueble</h2>
+          <form id="mueble-form" class="form-grid-2">
+            <input type="hidden" id="mueble-id" />
+            <div class="form-field">
+              <label for="m-nombre">Nombre del mueble</label>
+              <input type="text" id="m-nombre" placeholder="Ej. Sofá Chester Azul" required />
+            </div>
+            <div class="form-field">
+              <label for="m-categoria">Categoría</label>
+              <select id="m-categoria" required>
+                <option value="Salas">Salas</option>
+                <option value="Comedores">Comedores</option>
+                <option value="Alcobas">Alcobas</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="m-precio">Precio (COP)</label>
+              <input type="number" id="m-precio" min="0" step="1000" placeholder="1200000" required />
+            </div>
+            <div class="form-field">
+              <label for="m-stock">Stock disponible</label>
+              <input type="number" id="m-stock" min="0" step="1" placeholder="5" required />
+            </div>
+            <div class="form-field full">
+              <button type="submit" class="btn-guardar">GUARDAR MUEBLE</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="view-clientes" class="view-section">
+        <div class="form-panel">
+          <h2 class="section-title">Registro de Nuevo Cliente</h2>
+          <form id="cliente-form" class="form-grid-2">
+            <div class="form-field full">
+              <label for="c-nombre">Nombres y Apellidos</label>
+              <input type="text" id="c-nombre" placeholder="Nombres y Apellidos" required />
+            </div>
+            <div class="form-field">
+              <label for="c-cedula">Cédula</label>
+              <input type="text" id="c-cedula" placeholder="Cédula" required />
+            </div>
+            <div class="form-field">
+              <label for="c-fecha">Fecha de Nacimiento</label>
+              <input type="date" id="c-fecha" required />
+            </div>
+            <div class="form-field full">
+              <button type="submit" class="btn-guardar">GUARDAR REGISTRO</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="table-card">
+          <h3 style="margin-bottom: 14px; color: var(--navy);">Clientes Registrados</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Nombres y Apellidos</th>
+                <th>Cédula</th>
+                <th>Fecha de Nacimiento</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="clientes-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="view-nosotros" class="view-section">
+        <div class="info-container">
+          <div class="info-text">
+            <h2>Tradición y Calidad</h2>
+            <p>
+              En <strong>Muebles Samantha</strong>, llevamos más de 10 años transformando hogares.
+              Cada pieza es fabricada con maderas seleccionadas y telas de alta resistencia.
+            </p>
+            <p>
+              Nuestra misión es brindar confort y elegancia a precios justos, apoyando el talento
+              y la mano de obra nacional.
+            </p>
+          </div>
+          <div class="info-image"><i class="fas fa-store fa-5x"></i></div>
+        </div>
+        <div class="valores">
+          <h2 style="color: var(--navy);">¿Por qué elegirnos?</h2>
+          <div class="valores-grid">
+            <div class="valor-item"><i class="fas fa-tools"></i><h3>Garantía de 2 Años</h3><p>Respaldo total en estructura.</p></div>
+            <div class="valor-item"><i class="fas fa-truck"></i><h3>Envíos Seguros</h3><p>Llevamos el mueble a tu sala.</p></div>
+            <div class="valor-item"><i class="fas fa-paint-brush"></i><h3>Diseño Personalizado</h3><p>Elige tu tela y color favorito.</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer><p>© 2026 Muebles Samantha - Bogotá, D.C. - Todos los derechos reservados</p></footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
