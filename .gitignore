@@ -1,0 +1,11 @@
+Downloads/
+build/
+app/build/
+.gradle/
+.idea/workspace.xml
+.idea/deploymentTargetSelector.xml
+local.properties
+*.apk
+*.aab
+*.zip
+*.rar

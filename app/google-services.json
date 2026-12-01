@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "778080831934",
+    "project_id": "muebles-samantha",
+    "storage_bucket": "muebles-samantha.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:778080831934:android:d7b003679ad97dcb4711ef",
+        "android_client_info": {
+          "package_name": "com.mueblessamantha.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD17oH98u9OKI8V2C8GZdPY6PnVJbIoihc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

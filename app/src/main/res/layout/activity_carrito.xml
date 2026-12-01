@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F4F4"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Carrito de Compras"
+        android:textColor="#0E1644"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tv_carrito_resumen"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="#FFFFFF"
+        android:padding="14dp"
+        android:textColor="#222222"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/et_carrito_comprador"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="14dp"
+        android:background="#FFFFFF"
+        android:hint="Nombre del comprador"
+        android:paddingHorizontal="12dp" />
+
+    <EditText
+        android:id="@+id/et_carrito_direccion"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="10dp"
+        android:background="#FFFFFF"
+        android:hint="Dirección y ciudad de entrega"
+        android:paddingHorizontal="12dp" />
+
+    <Button
+        android:id="@+id/btn_carrito_finalizar"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_marginTop="18dp"
+        android:backgroundTint="#6D1818"
+        android:text="FINALIZAR COMPRA"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tv_carrito_confirmacion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="#E6F7EF"
+        android:padding="14dp"
+        android:textColor="#0B5E38"
+        android:textStyle="bold" />
+</LinearLayout>

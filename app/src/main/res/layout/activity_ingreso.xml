@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0E1644"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <ImageView
+        android:id="@+id/img_ingreso_logo"
+        android:layout_width="140dp"
+        android:layout_height="140dp"
+        android:layout_marginBottom="24dp"
+        android:contentDescription="Logo Muebles Samantha"
+        android:scaleType="centerCrop"
+        android:src="@mipmap/ic_launcher" />
+
+    <EditText
+        android:id="@+id/et_ingreso_correo"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginBottom="12dp"
+        android:background="#FFFFFF"
+        android:gravity="center"
+        android:hint="CORREO ELECTRONICO"
+        android:inputType="textEmailAddress"
+        android:paddingHorizontal="12dp"
+        android:textColor="#222222" />
+
+    <EditText
+        android:id="@+id/et_ingreso_clave"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginBottom="20dp"
+        android:background="#FFFFFF"
+        android:gravity="center"
+        android:hint="CONTRASEÑA"
+        android:inputType="textPassword"
+        android:paddingHorizontal="12dp"
+        android:textColor="#222222" />
+
+    <Button
+        android:id="@+id/btn_ingreso_entrar"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:backgroundTint="#6D1818"
+        android:text="INGRESAR"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold" />
+</LinearLayout>
