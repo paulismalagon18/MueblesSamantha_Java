@@ -9,12 +9,12 @@
 
     <ImageView
         android:id="@+id/img_ingreso_logo"
-        android:layout_width="140dp"
-        android:layout_height="140dp"
+        android:layout_width="160dp"
+        android:layout_height="160dp"
         android:layout_marginBottom="24dp"
         android:contentDescription="Logo Muebles Samantha"
-        android:scaleType="centerCrop"
-        android:src="@mipmap/ic_launcher" />
+        android:scaleType="fitCenter"
+        android:src="@drawable/logo_samantha" />
 
     <EditText
         android:id="@+id/et_ingreso_correo"
